@@ -5,6 +5,15 @@ export class Tree {
 		this.root = this.#buildTree(array);
 	}
 
+	includes(value) {
+		let current = this.root;
+		while (current !== null) {
+			if (value === current.data) return true;
+			current = value < current.data ? current.left : current.right;
+		}
+		return false;
+	}
+
 	#buildTree(array) {
 		const sorted = array.slice().sort((a, b) => a - b);
 		const unique = sorted.filter((value, index) => value !== sorted[index - 1]);
