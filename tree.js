@@ -14,9 +14,31 @@ export class Tree {
 		return false;
 	}
 
+	insert(value) {
+		let previous = null;
+		let current = this.root;
+		let direction = null;
+
+		while (current !== null) {
+			if (current.data === value) return;
+			direction = value < current.data ? "left" : "right";
+			previous = current;
+			current = current[direction];
+		}
+
+		const newNode = new Node(value);
+		if (previous === null) {
+			this.root = newNode;
+		} else {
+			previous[direction] = newNode;
+		}
+	}
+
 	#buildTree(array) {
 		const sorted = array.slice().sort((a, b) => a - b);
-		const unique = sorted.filter((value, index) => value !== sorted[index - 1]);
+		const unique = sorted.filter(
+			(value, index) => value !== sorted[index - 1],
+		);
 		return this.#buildRange(unique, 0, unique.length - 1);
 	}
 
@@ -26,8 +48,9 @@ export class Tree {
 		let mid = Math.floor(start + (end - start) / 2);
 		let root = new Node(array[mid]);
 
-		root.left = this.#buildRange(array, start, mid-1);
-		root.right = this.#buildRange(array, mid+1, end);
+		root.left = this.#buildRange(array, start, mid - 1);
+		root.right = this.#buildRange(array, mid + 1, end);
 
-		return root;	}
+		return root;
+	}
 }
