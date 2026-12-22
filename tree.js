@@ -38,6 +38,23 @@ export class Tree {
 		this.root = this.#deleteNode(this.root, value);
 	}
 
+	levelOrderForEach(callback) {
+		if (typeof callback !== "function") {
+			throw new Error("A callback is required");
+		}
+		if (this.root === null) return;
+
+		const queue = [this.root];
+		let head = 0;
+		while (head < queue.length) {
+			const node = queue[head];
+			callback(node.data);
+			if (node.left !== null) queue.push(node.left);
+			if (node.right !== null) queue.push(node.right);
+			head++;
+		}
+	}
+
 	#buildTree(array) {
 		const sorted = array.slice().sort((a, b) => a - b);
 		const unique = sorted.filter(

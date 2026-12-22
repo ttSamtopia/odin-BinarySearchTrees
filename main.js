@@ -65,3 +65,15 @@ oneChildRoot.deleteItem(2); // the root, as a leaf
 console.log(oneChildRoot.root); // null
 oneChildRoot.deleteItem(2); // empty tree: nothing happens
 console.log(oneChildRoot.root); // null
+
+const logValue = (value) => console.log(value);
+const levelTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+levelTree.levelOrderForEach(logValue); // 4 2 6 1 3 5 7
+new Tree([]).levelOrderForEach(logValue); // empty tree: nothing
+new Tree([9]).levelOrderForEach(logValue); // 9
+
+try {
+	levelTree.levelOrderForEach();
+} catch (error) {
+	console.log(error); // Error: A callback is required
+}
