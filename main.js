@@ -127,3 +127,30 @@ console.log(`leaf 1: got ${heightTree.depth(1)}, expected 2`);
 console.log(`leaf 8: got ${heightTree.depth(8)}, expected 3`);
 console.log(`missing 99: got ${heightTree.depth(99)}, expected undefined`);
 console.log(`empty tree: got ${new Tree([]).depth(1)}, expected undefined`);
+
+console.log("----- isBalanced -----");
+const treeFrom = (values) => {
+	const newTree = new Tree([]);
+	for (let i = 0; i < values.length; i++) {
+		newTree.insert(values[i]);
+	}
+	return newTree;
+};
+
+console.log(`empty tree: got ${new Tree([]).isBalanced()}, expected true`);
+console.log(`one node: got ${new Tree([5]).isBalanced()}, expected true`);
+
+const builtTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+console.log(`freshly built: got ${builtTree.isBalanced()}, expected true`);
+
+const oneLevelOff = treeFrom([2, 1]);
+prettyPrint(oneLevelOff.root);
+console.log(`sides differ by 1: got ${oneLevelOff.isBalanced()}, expected true`);
+
+const twoLevelsOff = treeFrom([1, 2, 3]);
+prettyPrint(twoLevelsOff.root);
+console.log(`sides differ by 2: got ${twoLevelsOff.isBalanced()}, expected false`);
+
+const deepProblem = treeFrom([50, 30, 70, 20, 80, 10, 90]);
+prettyPrint(deepProblem.root);
+console.log(`root fine, lower node not: got ${deepProblem.isBalanced()}, expected false`);

@@ -82,6 +82,10 @@ export class Tree {
 		return undefined;
 	}
 
+	isBalanced() {
+		return this.#isBalancedAt(this.root);
+	}
+
 	#findNode(value) {
 		let current = this.root;
 		while (current !== null) {
@@ -106,6 +110,31 @@ export class Tree {
 		}
 
 		return leftHeight > rightHeight ? leftHeight : rightHeight;
+	}
+
+	#isBalancedAt(node) {
+		let leftHeight = 0;
+		let rightHeight = 0;
+		if (node === null) return true;
+
+		if (node.left !== null) {
+			leftHeight = this.#heightOf(node.left) + 1;
+		}
+		if (node.right !== null) {
+			rightHeight = this.#heightOf(node.right) + 1;
+		}
+
+		if (leftHeight - rightHeight >= 2 || rightHeight - leftHeight >= 2) {
+			return false;
+		}
+
+		if (!this.#isBalancedAt(node.left)) {
+			return false;
+		}
+		if (!this.#isBalancedAt(node.right)) {
+			return false;
+		}
+		return true;
 	}
 
 	#checkCallback(callback) {
