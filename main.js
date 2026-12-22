@@ -77,3 +77,31 @@ try {
 } catch (error) {
 	console.log(error); // Error: A callback is required
 }
+
+console.log("in order");
+levelTree.inOrderForEach(logValue);
+console.log("pre order");
+levelTree.preOrderForEach(logValue);
+console.log("post order");
+levelTree.postOrderForEach(logValue);
+
+console.log("empty tree");
+new Tree([]).inOrderForEach(logValue);
+new Tree([]).preOrderForEach(logValue);
+new Tree([]).postOrderForEach(logValue);
+
+try {
+	levelTree.inOrderForEach();
+} catch (error) {
+	console.log(error);
+}
+try {
+	levelTree.preOrderForEach();
+} catch (error) {
+	console.log(error);
+}
+try {
+	levelTree.postOrderForEach();
+} catch (error) {
+	console.log(error);
+}

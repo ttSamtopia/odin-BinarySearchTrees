@@ -39,9 +39,7 @@ export class Tree {
 	}
 
 	levelOrderForEach(callback) {
-		if (typeof callback !== "function") {
-			throw new Error("A callback is required");
-		}
+		this.#checkCallback(callback);
 		if (this.root === null) return;
 
 		const queue = [this.root];
@@ -53,6 +51,51 @@ export class Tree {
 			if (node.right !== null) queue.push(node.right);
 			head++;
 		}
+	}
+
+	inOrderForEach(callback) {
+		this.#checkCallback(callback);
+		this.#inOrder(this.root, callback);
+	}
+
+	preOrderForEach(callback) {
+		this.#checkCallback(callback);
+		this.#preOrder(this.root, callback);
+	}
+
+	postOrderForEach(callback) {
+		this.#checkCallback(callback);
+		this.#postOrder(this.root, callback);
+	}
+
+	#checkCallback(callback) {
+		if (typeof callback !== "function") {
+			throw new Error("A callback is required");
+		}
+	}
+
+	#inOrder(node, callback) {
+		if (node === null) return;
+
+		this.#inOrder(node.left, callback);
+		callback(node.data);
+		this.#inOrder(node.right, callback);
+	}
+
+	#preOrder(node, callback) {
+		if (node === null) return;
+
+		callback(node.data);
+		this.#preOrder(node.left, callback);
+		this.#preOrder(node.right, callback);
+	}
+
+	#postOrder(node, callback) {
+		if (node === null) return;
+
+		this.#postOrder(node.left, callback);
+		this.#postOrder(node.right, callback);
+		callback(node.data);
 	}
 
 	#buildTree(array) {
