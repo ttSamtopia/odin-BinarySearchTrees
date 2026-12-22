@@ -86,6 +86,12 @@ export class Tree {
 		return this.#isBalancedAt(this.root);
 	}
 
+	rebalance() {
+		const values = [];
+		this.inOrderForEach((value) => values.push(value));
+		this.root = this.#buildTree(values);
+	}
+
 	#findNode(value) {
 		let current = this.root;
 		while (current !== null) {

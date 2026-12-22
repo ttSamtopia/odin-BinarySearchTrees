@@ -145,12 +145,35 @@ console.log(`freshly built: got ${builtTree.isBalanced()}, expected true`);
 
 const oneLevelOff = treeFrom([2, 1]);
 prettyPrint(oneLevelOff.root);
-console.log(`sides differ by 1: got ${oneLevelOff.isBalanced()}, expected true`);
+console.log(
+	`sides differ by 1: got ${oneLevelOff.isBalanced()}, expected true`,
+);
 
 const twoLevelsOff = treeFrom([1, 2, 3]);
 prettyPrint(twoLevelsOff.root);
-console.log(`sides differ by 2: got ${twoLevelsOff.isBalanced()}, expected false`);
+console.log(
+	`sides differ by 2: got ${twoLevelsOff.isBalanced()}, expected false`,
+);
 
 const deepProblem = treeFrom([50, 30, 70, 20, 80, 10, 90]);
 prettyPrint(deepProblem.root);
-console.log(`root fine, lower node not: got ${deepProblem.isBalanced()}, expected false`);
+console.log(
+	`root fine, lower node not: got ${deepProblem.isBalanced()}, expected false`,
+);
+
+console.log("----- rebalance -----");
+const lopsided = treeFrom([1, 2, 3, 4, 5]);
+prettyPrint(lopsided.root);
+console.log(`before: got ${lopsided.isBalanced()}, expected false`);
+lopsided.rebalance();
+prettyPrint(lopsided.root);
+console.log(`after: got ${lopsided.isBalanced()}, expected true`);
+console.log("same values, 1 to 5");
+lopsided.inOrderForEach(logValue);
+
+builtTree.rebalance();
+console.log(`already balanced: got ${builtTree.isBalanced()}, expected true`);
+
+const nothing = new Tree([]);
+nothing.rebalance();
+console.log(`empty tree: got ${nothing.root}, expected null`);
