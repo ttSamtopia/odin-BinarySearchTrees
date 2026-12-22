@@ -105,3 +105,25 @@ try {
 } catch (error) {
 	console.log(error);
 }
+
+console.log("----- height -----");
+const heightTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+heightTree.insert(8);
+prettyPrint(heightTree.root);
+console.log(`root 4: got ${heightTree.height(4)}, expected 3`);
+console.log(`inner 6: got ${heightTree.height(6)}, expected 2`);
+console.log(`inner 2: got ${heightTree.height(2)}, expected 1`);
+console.log(`inner 7: got ${heightTree.height(7)}, expected 1`);
+console.log(`leaf 1: got ${heightTree.height(1)}, expected 0`);
+console.log(`leaf 8: got ${heightTree.height(8)}, expected 0`);
+console.log(`missing 99: got ${heightTree.height(99)}, expected undefined`);
+console.log(`empty tree: got ${new Tree([]).height(1)}, expected undefined`);
+
+console.log("----- depth -----");
+console.log(`root 4: got ${heightTree.depth(4)}, expected 0`);
+console.log(`inner 6: got ${heightTree.depth(6)}, expected 1`);
+console.log(`inner 7: got ${heightTree.depth(7)}, expected 2`);
+console.log(`leaf 1: got ${heightTree.depth(1)}, expected 2`);
+console.log(`leaf 8: got ${heightTree.depth(8)}, expected 3`);
+console.log(`missing 99: got ${heightTree.depth(99)}, expected undefined`);
+console.log(`empty tree: got ${new Tree([]).depth(1)}, expected undefined`);

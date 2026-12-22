@@ -6,12 +6,7 @@ export class Tree {
 	}
 
 	includes(value) {
-		let current = this.root;
-		while (current !== null) {
-			if (value === current.data) return true;
-			current = value < current.data ? current.left : current.right;
-		}
-		return false;
+		return this.#findNode(value) !== null;
 	}
 
 	insert(value) {
@@ -66,6 +61,51 @@ export class Tree {
 	postOrderForEach(callback) {
 		this.#checkCallback(callback);
 		this.#postOrder(this.root, callback);
+	}
+
+	height(value) {
+		const node = this.#findNode(value);
+		if (node === null) return undefined;
+		return this.#heightOf(node);
+	}
+
+	depth(value) {
+		let count = 0;
+		let current = this.root;
+		while (current !== null) {
+			if (value === current.data) {
+				return count;
+			}
+			current = value < current.data ? current.left : current.right;
+			count++;
+		}
+		return undefined;
+	}
+
+	#findNode(value) {
+		let current = this.root;
+		while (current !== null) {
+			if (value === current.data) return current;
+			current = value < current.data ? current.left : current.right;
+		}
+		return null;
+	}
+
+	#heightOf(node) {
+		let leftHeight = 0;
+		let rightHeight = 0;
+		if (node.left === null && node.right === null) {
+			return 0;
+		} else {
+			if (node.left !== null) {
+				leftHeight = this.#heightOf(node.left) + 1;
+			}
+			if (node.right !== null) {
+				rightHeight = this.#heightOf(node.right) + 1;
+			}
+		}
+
+		return leftHeight > rightHeight ? leftHeight : rightHeight;
 	}
 
 	#checkCallback(callback) {
