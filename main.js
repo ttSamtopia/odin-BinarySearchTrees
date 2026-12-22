@@ -37,3 +37,31 @@ console.log(tree.includes(6)); // true
 const emptyTree = new Tree([]);
 emptyTree.insert(5);
 prettyPrint(emptyTree.root);
+
+const deleteTree = new Tree([20, 30, 40, 50, 60, 70, 80]);
+deleteTree.deleteItem(20); // leaf
+prettyPrint(deleteTree.root);
+console.log(deleteTree.includes(20)); // false
+deleteTree.deleteItem(30); // only a right child
+prettyPrint(deleteTree.root);
+console.log(deleteTree.includes(30)); // false
+deleteTree.deleteItem(80); // leaf, leaves 70 with only a left child
+deleteTree.deleteItem(70); // only a left child
+prettyPrint(deleteTree.root);
+console.log(deleteTree.includes(70)); // false
+deleteTree.deleteItem(999); // missing: nothing changes
+prettyPrint(deleteTree.root);
+
+const rootTree = new Tree([20, 30, 40, 50, 60, 70, 80]);
+rootTree.deleteItem(50); // the root, with two children
+prettyPrint(rootTree.root);
+console.log(rootTree.includes(50)); // false
+console.log(rootTree.includes(60)); // true
+
+const oneChildRoot = new Tree([1, 2]);
+oneChildRoot.deleteItem(1); // the root, with one child
+prettyPrint(oneChildRoot.root);
+oneChildRoot.deleteItem(2); // the root, as a leaf
+console.log(oneChildRoot.root); // null
+oneChildRoot.deleteItem(2); // empty tree: nothing happens
+console.log(oneChildRoot.root); // null

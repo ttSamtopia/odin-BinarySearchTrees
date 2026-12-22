@@ -34,6 +34,10 @@ export class Tree {
 		}
 	}
 
+	deleteItem(value) {
+		this.root = this.#deleteNode(this.root, value);
+	}
+
 	#buildTree(array) {
 		const sorted = array.slice().sort((a, b) => a - b);
 		const unique = sorted.filter(
@@ -52,5 +56,27 @@ export class Tree {
 		root.right = this.#buildRange(array, mid + 1, end);
 
 		return root;
+	}
+
+	#deleteNode(node, value) {
+		if (node === null) return null;
+
+		if (value < node.data) {
+			node.left = this.#deleteNode(node.left, value);
+		} else if (value > node.data) {
+			node.right = this.#deleteNode(node.right, value);
+		} else {
+			if (node.left === null) return node.right;
+			if (node.right === null) return node.left;
+
+			let current = node.right;
+			while (current !== null && current.left !== null) {
+				current = current.left;
+			}
+			node.data = current.data;
+			node.right = this.#deleteNode(node.right, node.data);
+		}
+
+		return node;
 	}
 }
